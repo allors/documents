@@ -1,0 +1,18 @@
+<Project>
+	<Target Name="PreparePackageReadme" BeforeTargets="_GetPackageFiles"
+			DependsOnTargets="_InitializeNuspecRepositoryInformationProperties"
+			Condition="'$(PackageReadmeFile)' == 'README.md'">
+		<Error Condition="'$(RepositoryCommit)' == ''"
+			   Text="Pack from a Git checkout or set RepositoryCommit to the source commit for the README links." />
+		<PropertyGroup>
+			<_ReadmeSource>$(MSBuildThisFileDirectory)../README.md</_ReadmeSource>
+			<_ReadmeOutput>$(IntermediateOutputPath)README.md</_ReadmeOutput>
+			<_BlobUrl>https://github.com/allors/documents/blob</_BlobUrl>
+			<_ReadmeText>$([System.IO.File]::ReadAllText('$(_ReadmeSource)').Replace('$(_BlobUrl)/main/', '$(_BlobUrl)/$(RepositoryCommit)/').TrimEnd())</_ReadmeText>
+		</PropertyGroup>
+		<WriteLinesToFile File="$(_ReadmeOutput)" Lines="$(_ReadmeText)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+		<ItemGroup>
+			<None Include="$(_ReadmeOutput)" Pack="true" PackagePath="\" />
+		</ItemGroup>
+	</Target>
+</Project>

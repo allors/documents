@@ -100,5 +100,5 @@ requires editorial review of changed pages and of representative exports.
 
 ## Follow-ups
 
-- Point the README's documentation links at the published pages. They go to the page sources on GitHub, which nuget.org can follow where it cannot follow a relative link; now that the site is published, the pages are the better target.
-- The policy for retaining the documentation of older released versions is not defined; the README packed into each release serves as its reference until then.
+- Point the repository README's documentation links at the published pages. Keep the links in each NuGet README tied to the source commit used to build its package.
+- The policy for retaining the published documentation of older releases is still open. Readers can use the source links in their package's README to find the reference for that version.

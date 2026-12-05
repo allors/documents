@@ -11,17 +11,27 @@ sidebar:
 > **Status: Current.** How-to guide for maintainers.
 
 This guide covers building, testing and packing the solution, and how a release reaches
-nuget.org. `task` wraps the `dotnet` commands; without it, `dotnet build src/Documents.slnx` and
-`dotnet test src/Allors.Documents.Tests` do the same work.
+nuget.org.
 
 ## Build
 
-Prerequisites: [.NET SDK 10.0](https://dotnet.microsoft.com/download) and [Task](https://taskfile.dev).
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/download). If you use
+[Task](https://taskfile.dev), run these commands from the repository root.
 
 - `task` or `task ci` — build, test and pack
 - `task test` — build and run tests
 - `task pack` — create the NuGet packages in `artifacts/nuget`
 - `task clean` — clean build outputs
+
+To build, test and pack a Release configuration directly with the .NET SDK, run the following
+commands from the repository root. The last command writes all four packages and their symbol
+packages to `artifacts/nuget`.
+
+```sh
+dotnet build src/Documents.slnx -c Release
+dotnet test src/Allors.Documents.Tests -c Release --no-build
+dotnet pack src/Documents.slnx -c Release --no-build --output artifacts/nuget
+```
 
 Versioning is handled by [Nerdbank.GitVersioning](https://github.com/dotnet/Nerdbank.GitVersioning) (`version.json`).
 
