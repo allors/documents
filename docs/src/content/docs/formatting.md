@@ -65,3 +65,8 @@ Patterns are .NET format strings, applied in the culture of the value's kind: `n
 | Number | One letter, with digits of precision or without: `N2`, `F0`, `C`, `P1`, `E3`, `D`, `G`, `R`, `X`, `B`. | At least one `0` or `#`, with separators, sections split by `;`, text in quotes and `\` escapes: `#,##0.00`, `0.##`, `#,##0.00 'EUR'`. |
 
 The document settings `date`, `time`, `datetime` and `number` follow the same grammar, each in its own family.
+
+A pattern must also suit the value being printed. For example, `D` is a valid number pattern
+for integers. A tag such as `<$Invoice.Total format="D">` passes validation for a number,
+but rendering stops if the total is a decimal. Use `N2` to print a decimal amount with two
+decimal places.

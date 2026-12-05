@@ -1,6 +1,6 @@
 ---
 title: "Design"
-description: "Why the tag language is small: Parr's rules for model-view separation, the model, view, controller and renderer roles, the deliberate steps past StringTemplate, what the library refuses, and why a render never throws."
+description: "Why the tag language is small: Parr's rules for model-view separation, the model, view, controller and renderer roles, the deliberate steps past StringTemplate, what the library refuses, and why a missing member produces a finding."
 audience: "Developers"
 kind: "Explanation"
 status: "Current"
@@ -90,13 +90,16 @@ a derived class in the application's domain, or a virtual member that a
 [resolver](resolve-your-own-model.md) adds without changing the domain. A request for one of them
 is a request for a member.
 
-## A render never throws for what a template says
+## Lenient rendering
 
-A template mistake prints blank and is reported as a [finding](findings.md); the render
-completes. A missing member, a loop that cannot be ordered, a value that is no picture, a tag
-that cannot be read: each has a defined result and a finding that names the tag, the part and the
-paragraph. Only a template whose blocks cannot be rendered, because a block never ends or would
-cut a table, is refused at `Render`, with the same findings, which `Validate` reports before.
+A binding to a missing member prints blank by default. Its [finding](findings.md) names the tag,
+the part and the paragraph so the author can correct it. If a loop's sort keys cannot be compared,
+the items keep their original order. A value that cannot be used as a picture and a tag that
+cannot be read also produce findings.
+
+Some errors stop the render. For example, an unclosed block makes `Render` throw
+`TemplateException`, and `Validate` reports the block before rendering. A [formatting
+pattern](formatting.md#patterns) can pass validation and still fail for the value being printed.
 
 The reason is where mistakes should surface. A document run that fails on one typo is worse than
 a document with one blank and a report that says where, and the typo should not reach a run at

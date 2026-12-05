@@ -41,7 +41,7 @@ The following pages are written for template authors. Developers read them too.
 | [Resolve your own model](resolve-your-own-model.md) | How-to guide | Current | Implement the shape and the resolver that let templates read your own objects, and the rules the base resolver carries. |
 | [Renderers and picture processing](renderers.md) | How-to guide | Current | Register renderers that transform one value by name, such as upper-case text or a barcode, and a picture processor that prepares pictures for their frames, by wrapping your own code or with the optional barcode and imaging packages. |
 | [API](api.md) | Reference | Current | The packages, the template class with Inspect, Validate and Render, the render settings and result, and flat documents. |
-| [Design](design.md) | Explanation | Current | Why the tag language is small: Parr's rules for model-view separation, the roles of model, view, controller and renderer, the steps past StringTemplate, what the library refuses and why a render never throws. |
+| [Design](design.md) | Explanation | Current | Why the tag language is small: Parr's rules for model-view separation, the roles of model, view, controller and renderer, the steps past StringTemplate, what the library refuses and why a missing member produces a finding. |
 
 ## For everyone
 

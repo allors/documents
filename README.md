@@ -32,7 +32,7 @@ foreach (Finding finding in result.Findings)
 }
 ```
 
-A template is read once and rendered any number of times, from any thread. A render never throws for what the template says: a value the model cannot give prints blank, and the findings say which tag and where. `Validate` reports the same before any data exists.
+A template is read once and rendered any number of times, from any thread. A binding to a missing member prints blank by default, and its finding identifies the tag and location. `Validate` can report a missing member before rendering when the shape declares which members exist.
 
 # Documentation
 

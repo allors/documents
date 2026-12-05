@@ -46,7 +46,13 @@ var model = new Dictionary<string, object> { ["Invoice"] = invoice, ["Issuer"] =
 RenderResult result = template.Render(model);
 ```
 
-A template is read once and rendered any number of times, from any thread. It may be a package (`.odt`) or a flat document (`.fodt`), and it renders a package unless the settings ask for a flat document. Reading a template throws `InvalidDataException` when the bytes are not an OpenDocument text, and nothing else: a block that never ends, an end that opens nothing, an else that belongs to no condition or a block that would cut a table are reported by `Validate`, with `DictionaryShape.Open` as the shape when there is no model at hand, and `Render` throws `TemplateException` whose `Findings` say which tags and where. A render never throws for what the template says: a value the model cannot give prints blank, and `Findings` reports it.
+A template is read once and rendered any number of times, from any thread. It may be a package (`.odt`) or a flat document (`.fodt`), and it renders a package unless the settings ask for a flat document. Reading bytes that are not an OpenDocument text throws `InvalidDataException`.
+
+A binding to a missing member prints blank by default and adds a finding. If a block is
+unbalanced or would cut a table, `Render` throws `TemplateException` with the findings for
+those tags. `Validate` detects these blocks even with `DictionaryShape.Open` as the shape.
+If a value rejects its [formatting pattern](formatting.md#patterns), `Render` can throw
+`FormatException` even after validation succeeds.
 
 A template never changes after it is read: a render keeps its own state, so renders may run concurrently, and `Inspection` and `Validate` may be read alongside them. The settings' resolver, renderers and picture processor are shared by every render of the template, from any thread, so they keep no state of a render; the model is not changed while a render reads it. A render with other settings, another culture or a flat document, comes from another template over the same bytes: reading one is cheap next to rendering it.
 

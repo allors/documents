@@ -120,10 +120,9 @@ email is blank. The console says why:
 error: <$Invoice.Customer.Email>: Invoice.Customer has no member Email (content.xml paragraph 3 "Customer: <$Invoice.Customer.Name>, <$Invoice.Customer.Email>")
 ```
 
-A render never throws for what the template says: the value the model cannot give prints blank,
-and the finding names the tag, the part, the paragraph and its text. `content.xml` is the body;
-the headers and footers are in `styles.xml`. The dates and numbers print in the invariant culture
-and without patterns: `10/19/2026 00:00:00` and `1250.5`.
+The missing email address prints blank. Its finding names the tag and quotes the paragraph in
+`content.xml`, the part that holds the body. Headers and footers are in `styles.xml`. The dates
+and numbers use the invariant culture, as in `10/19/2026 00:00:00` and `1250.5`.
 
 ## 4. Format for the installation
 
@@ -142,11 +141,12 @@ var settings = new RenderSettings
     Date = "dd-MMM-yyyy",
 };
 result = new OpenDocumentTemplate<InvoiceModel>(File.ReadAllBytes("invoice-template.odt"), settings).Render(model);
+File.WriteAllBytes("invoice-formatted.odt", result.Document);
 ```
 
-Now the date prints `19-Oct-2026` and the amounts `1.250,50` and `99,00`. The quantities print
-`2,00` and `10,00`, because the number pattern applies to every number; a quantity that should
-print without decimals takes a format of its own in the template, such as
+Open `invoice-formatted.odt` in Writer. The date prints `19-Oct-2026` and the amounts print
+`1.250,50` and `99,00`. The quantities also take the number pattern and print `2,00` and `10,00`.
+To print a quantity without trailing zeros, give it a format of its own in the template, such as
 `<$line.Quantity format="0.##">`.
 
 ## 5. Validate without data
