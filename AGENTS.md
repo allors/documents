@@ -49,7 +49,9 @@ Visibility: public. Change policy: conservative.
   authorized documentation concise.
 - Before asking for a decision, explain it fully in chat: the mechanism and relevant code,
   consequences, options, actual costs and available measurements, and a recommendation
-  including the argument against it. Ask the question in plain text at the end.
+  including the argument against it. Then ask through the client's question prompt, even
+  when only one decision is open, offering the options as choices with the recommended one
+  first; where no such prompt is available, ask in plain text at the end.
 - For long work explicitly divided into subtasks, describe the current subtask's changes,
   files or systems and validation before starting. Approval of a multi-subtask plan
   authorizes only its first subtask.
